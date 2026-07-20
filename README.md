@@ -18,8 +18,5 @@ Auto Refresh Scheduler is a Chrome and Microsoft Edge extension that refreshes t
 1. Open `chrome://extensions` or `edge://extensions`.
 2. Enable Developer mode.
 3. Choose `Load unpacked`.
-4. Select this folder: `C:\Users\stark\Documents\Auto Refresh Page`.
+4. Select this folder: `Auto Refresh Page`.
 
-## Store description
-
-Use the text in `store-description.md` when submitting to the Chrome Web Store or Microsoft Edge Add-ons.
