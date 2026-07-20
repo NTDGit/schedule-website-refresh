@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auto Refresh Scheduler</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <img src="icons/icon-48.png" alt="" class="logo">
+        <div>
+          <h1>Auto Refresh</h1>
+          <p id="tabLabel">Current tab</p>
+        </div>
+      </header>
+
+      <section class="mode-tabs" aria-label="Refresh mode">
+        <button id="scheduleMode" class="mode-button active" type="button">Schedule</button>
+        <button id="countdownMode" class="mode-button" type="button">Countdown</button>
+      </section>
+
+      <form id="settingsForm" class="form">
+        <section id="schedulePanel" class="panel">
+          <label>
+            Date
+            <input id="scheduleDate" type="date" required>
+          </label>
+          <label>
+            Time
+            <input id="scheduleTime" type="time" step="1" required>
+          </label>
+        </section>
+
+        <section id="countdownPanel" class="panel hidden">
+          <div class="time-grid">
+            <label>
+              Hours
+              <input id="hours" type="number" min="0" max="999" value="0" inputmode="numeric">
+            </label>
+            <label>
+              Minutes
+              <input id="minutes" type="number" min="0" max="59" value="5" inputmode="numeric">
+            </label>
+            <label>
+              Seconds
+              <input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric">
+            </label>
+          </div>
+          <label class="checkbox-row">
+            <input id="loop" type="checkbox">
+            Repeat after every reload
+          </label>
+        </section>
+
+        <section class="panel">
+          <label class="checkbox-row">
+            <input id="clickAfterLoad" type="checkbox">
+            Click elements after page load
+          </label>
+          <label>
+            Click delay after reload (ms)
+            <input id="clickDelayMs" type="number" min="0" max="600000" step="100" value="300" inputmode="numeric">
+          </label>
+          <label>
+            Click target
+            <select id="clickTargetType">
+              <option value="selector">Selector, class, or id</option>
+              <option value="text">Inner text contains</option>
+            </select>
+          </label>
+          <label id="selectorLabel">
+            Element selector, class, or id
+            <input id="clickSelector" type="text" placeholder="#buy-now, .confirm, submitButton">
+          </label>
+          <label id="textLabel" class="hidden">
+            Inner text contains
+            <input id="clickText" type="text" placeholder="Buy now">
+          </label>
+        </section>
+
+        <div id="status" class="status" role="status"></div>
+
+        <footer class="actions">
+          <button id="stopButton" class="secondary" type="button">Stop</button>
+          <button class="primary" type="submit">Start</button>
+        </footer>
+      </form>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
